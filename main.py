@@ -1,23 +1,12 @@
-
-
-import math
 import os
 import re
-import sys
-from collections import Counter, defaultdict, deque
-from dataclasses import dataclass, field
-file = next(os.scandir('/input')).path
-for line in re.split('\d+ \d+\n', open(file).read())[1:]:
-        d = line.find('\n') + 1
-        rows = d*"#"+ line + d*"#"
-        start = rows.find("E")
-        dist = [-1] * len(rows)
-        dist[start] = 0
-        queue = deque([start])
-        while queue:
-            node = queue.popleft()
-            for nxt in node + d, node - d, node - 1, node + 1:
-                if rows[nxt] > "#" and dist[nxt] == -1:
-                    dist[nxt] = dist[node] + 1
-                    queue.append(nxt)
-        print(dist[rows.find("S")], file = open(file.replace('in','out'),'a'))
+os.chdir(os.getenv('MAKEFUN_INPUT_DIR','/input'))
+n,=os.listdir()
+a=''
+for b in re.split('\d \d+\n',open(n).read())[1:]:
+ d=b.index('\n')+1;g=b+d*'#';v={g.index('E'):0};q=[*v]
+ for x in q:
+  for y in x-1,x+1,x-d,x+d:
+   if g[y]>'#'and y not in v:v[y]=v[x]+1;q.append(y)
+ a+=f'{v.get(g.index("S"),-1)}\n'
+open('../output/'+n[:-2]+'out','w').write(a)
